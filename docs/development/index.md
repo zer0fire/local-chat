@@ -133,7 +133,7 @@
       "endOfLine": "lf"
     }
 
-开发、测试、类型检查和格式化命令以 [package.json](../package.json) 的 `scripts` 为准。使用 `bun run <script>` 执行对应脚本。
+开发、测试、类型检查和格式化命令以 [package.json](../../package.json) 的 `scripts` 为准。使用 `bun run <script>` 执行对应脚本。
 
 - 所有新代码必须遵循 Prettier 配置。
 - 不要手动引入不一致的代码格式。

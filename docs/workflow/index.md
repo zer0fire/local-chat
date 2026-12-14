@@ -8,9 +8,9 @@
 
 在开发功能之前：
 
-- 根据 [AGENTS.md](../AGENTS.md) 查阅任务涉及的规范。
+- 根据 [AGENTS.md](../../AGENTS.md) 查阅任务涉及的规范。
 - 检查当前项目结构。
-- 理解涉及的[架构决策](architecture.md)。
+- 理解涉及的[架构决策](../architecture/index.md)。
 - 识别依赖和潜在冲突。
 - 避免重复实现已有功能。
 
@@ -41,7 +41,7 @@
 
 在标记任务完成之前：
 
-- 按[测试与验收](testing.md)运行相关测试。
+- 按[测试与验收](../testing/index.md)运行相关测试。
 - 运行 TypeScript 类型检查（`bun run typecheck`）。
 - 运行 Prettier 格式检查（`bun run format:check`）。
 - 修复本次引入的问题。

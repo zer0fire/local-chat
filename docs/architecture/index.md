@@ -1,5 +1,11 @@
 # 系统架构与目录
 
+本页介绍技术选型、模块职责和项目结构。具体交互与实现方案按专题收录在 `docs/architecture/` 下。
+
+## 补充文档
+
+- [终端输入框与斜杠命令](cli-interaction.md)（待审查）涵盖输入框草图、快捷键、命令行为，以及[实现边界与验收](cli-interaction.md#实现边界与验收)。
+
 ## 技术选型
 
 | 分类                 | 技术方案                                   |
@@ -62,6 +68,8 @@ Infrastructure ────────┘
 
 CLI 层不能直接实现网络协议或文件传输逻辑。
 
+终端交互的[设计稿](#补充文档)划分了草稿、会话消息和设备查询的职责。关闭一个视图只释放该视图的资源，应用运行时继续持有当前会话。
+
 ### 应用层（Application Layer）
 
 负责协调应用层的业务用例。
@@ -108,6 +116,8 @@ CLI 层不能直接实现网络协议或文件传输逻辑。
 
 ## 推荐项目结构
 
+主题目录与入口的引用规则见 [AGENTS.md](../../AGENTS.md#文档组织与引用)。
+
 初始项目结构参考如下：
 
     local-chat/
@@ -152,13 +162,15 @@ CLI 层不能直接实现网络协议或文件传输逻辑。
     │   └── fixtures/
     │
     ├── docs/
-    │   ├── architecture.md
-    │   ├── development.md
-    │   ├── product.md
-    │   ├── protocol.md
-    │   ├── roadmap.md
-    │   ├── testing.md
-    │   └── workflow.md
+    │   ├── architecture/
+    │   │   ├── index.md
+    │   │   └── cli-interaction.md
+    │   ├── development/index.md
+    │   ├── product/index.md
+    │   ├── protocol/index.md
+    │   ├── roadmap/index.md
+    │   ├── testing/index.md
+    │   └── workflow/index.md
     │
     ├── AGENTS.md
     ├── .prettierrc
