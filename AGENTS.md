@@ -1,19 +1,16 @@
-# local-chat 开发规范索引
+# AGENTS.md
 
-按任务先阅读对应的主题总入口，再根据入口中的链接查阅补充文档。跨主题任务可以查阅多个入口。
+local-chat 是用 Bun 和 TypeScript 开发的局域网点对点聊天工具。
 
-| 任务                                             | 主题总入口                                      |
-| ------------------------------------------------ | ----------------------------------------------- |
-| 开始任务、制定计划、分工与汇报                   | [开发流程与 Agent 协作](docs/workflow/index.md) |
-| 确认 MVP 范围、CLI 命令、连接码与交互            | [产品与 CLI](docs/product/index.md)             |
-| 选择技术栈、划分模块、管理资源、审查终端交互设计 | [系统架构与目录](docs/architecture/index.md)    |
-| 实现设备发现、TCP、消息和文件传输，检查安全要求  | [通信协议与安全](docs/protocol/index.md)        |
-| 编写代码、处理错误、配置开发工具                 | [开发规范](docs/development/index.md)           |
-| 编写测试、验证变更、执行双机验收                 | [测试与验收](docs/testing/index.md)             |
-| 安排开发顺序、核对阶段交付标准                   | [MVP 路线图](docs/roadmap/index.md)             |
+开发前先阅读 [docs/index.md](docs/index.md)，按任务查阅相关主题的规范和补充文档。
 
-## 文档组织与引用
+## 常用命令
 
-- `docs/` 顶层只放主题目录。每个主题以 `docs/<主题>/index.md` 为总入口，补充文档与入口放在同一目录。
-- 本索引和跨主题引用只链接到相应的 `index.md` 或其中的章节。
-- 每个入口概述本主题，并在“补充文档”中列出已有专题的链接与用途。新增、移动或删除专题时同步更新入口。补充文档提供返回本主题入口的链接。
+- 用 `bun install` 安装依赖。
+- 用 `bun run start` 生成连接码，在另一个终端用 `bun run start <连接码>` 加入聊天。
+- 用 `bun test` 运行测试，用 `bun run typecheck` 和 `bun run format:check` 检查类型和格式。
+
+## 代码约定
+
+- 使用 TypeScript 严格模式，按项目的 Prettier 配置格式化修改过的文件。
+- Ink 组件负责展示和交互。业务逻辑放在应用层，网络操作由基础设施层处理。
