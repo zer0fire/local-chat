@@ -1,15 +1,32 @@
 {
   "name": "local-chat",
-  "module": "index.ts",
+  "module": "src/index.ts",
+  "bin": {
+    "local-chat": "./src/index.ts"
+  },
   "type": "module",
   "private": true,
   "scripts": {
-    "typecheck": "bun check"
+    "dev": "bun --watch src/index.ts",
+    "start": "bun src/index.ts",
+    "test": "bun test",
+    "test:watch": "bun test --watch",
+    "typecheck": "bun check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "@types/react": "^19.3.3",
+    "prettier": "^3.10.2"
   },
   "peerDependencies": {
     "typescript": "^7"
+  },
+  "dependencies": {
+    "bonjour-service": "^1.4.4",
+    "commander": "^15.1.0",
+    "ink": "^8.0.0",
+    "react": "^19.3.1"
   }
 }
